@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оплата консультации · Бондарева Ирина</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --lilac: #C9B8E8;
+    --lilac-light: #EDE6F8;
+    --lilac-deep: #8B6FBE;
+    --lilac-mid: #A48DD0;
+    --gold: #C9A84C;
+    --gold-light: #F5EDD6;
+    --peach: #F2D4C2;
+    --peach-light: #FAF0EB;
+    --cream: #FAF7F2;
+    --text: #3D2E5A;
+    --text-mid: #6B5589;
+    --text-soft: #9B85B8;
+    --white: #ffffff;
+  }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    padding: 2.5rem 0 2rem;
+  }
+
+  .monogram {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--lilac-light);
+    border: 1px solid var(--lilac);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--lilac-deep);
+    letter-spacing: 0.05em;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-soft);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .gold-rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1.5rem auto;
+    max-width: 160px;
+  }
+
+  .gold-rule::before,
+  .gold-rule::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .gold-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .card {
+    background: var(--white);
+    border: 0.5px solid var(--lilac);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.1s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 0.5px solid var(--lilac-light);
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    border-radius: 20px;
+  }
+
+  .tag-ru { background: var(--lilac-light); color: var(--lilac-deep); }
+  .tag-world { background: var(--gold-light); color: #8A6820; }
+  .tag-crypto { background: var(--peach); color: #8A4E2E; }
+
+  .steps { list-style: none; }
+
+  .step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 6px 0;
+  }
+
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--lilac-light);
+    border: 0.5px solid var(--lilac);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--lilac-deep);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step p {
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .copy-block {
+    background: var(--lilac-light);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .copy-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 3px;
+  }
+
+  .copy-value {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text);
+    font-family: 'Courier New', monospace;
+    word-break: break-all;
+  }
+
+  .copy-btn {
+    flex-shrink: 0;
+    background: var(--white);
+    border: 0.5px solid var(--lilac);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-family: 'Jost', sans-serif;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+
+  .copy-btn:hover { background: var(--lilac-light); }
+  .copy-btn.ok { color: #5a8f5e; border-color: #a8c9aa; }
+
+  .note {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--text-soft);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 0.5px solid var(--lilac);
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--white);
+    transition: background 0.15s;
+  }
+
+  .contact-btn:hover { background: var(--lilac-light); }
+
+  .contact-icon { width: 18px; height: 18px; }
+
+  footer {
+    text-align: center;
+    padding-top: 1.5rem;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--text-soft);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="monogram">ИБ</div>
+    <h1>Оплата консультации</h1>
+    <p class="subtitle">Бондарева Ирина · консультант Бацзы</p>
+    <div class="gold-rule"><div class="gold-dot"></div></div>
+  </header>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background: #EDE6F8;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B6FBE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      </div>
+      <div>
+        <div class="card-title">СБП / Сбербанк</div>
+        <span class="tag tag-ru">Россия</span>
+      </div>
+    </div>
+    <ul class="steps">
+      <li class="step"><div class="step-num">1</div><p>Откройте приложение своего банка → раздел «Переводы»</p></li>
+      <li class="step"><div class="step-num">2</div><p>Выберите перевод по номеру телефона (СБП) или «По номеру карты»</p></li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <div style="flex:1">
+          <p style="margin-bottom:6px">Переведите на:</p>
+          <div class="copy-block">
+            <div><div class="copy-label">Номер телефона (СБП)</div><div class="copy-value">+7 991 407-00-69</div></div>
+            <button class="copy-btn" onclick="cp('+79914070069',this)">Копировать</button>
+          </div>
+          <div class="copy-block">
+            <div><div class="copy-label">Номер карты Сбербанк</div><div class="copy-value">2202 2056 2521 7440</div></div>
+            <button class="copy-btn" onclick="cp('2202205625217440',this)">Копировать</button>
+          </div>
+        </div>
+      </li>
+      <li class="step"><div class="step-num">4</div><p>Получатель: <strong>Бондарева Ирина</strong> · Банк: Сбербанк</p></li>
+      <li class="step"><div class="step-num">5</div><p>После оплаты отправьте скриншот чека в личные сообщения</p></li>
+    </ul>
+    <p class="note">Работает для всех российских банков без комиссии</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background: #FAF0EB;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div>
+        <div class="card-title">USDT (криптовалюта)</div>
+        <span class="tag tag-crypto">СНГ · Европа · Весь мир</span>
+      </div>
+    </div>
+    <ul class="steps">
+      <li class="step"><div class="step-num">1</div><p>Откройте ваш крипто-кошелёк (Binance, Trust Wallet, OKX и др.)</p></li>
+      <li class="step"><div class="step-num">2</div><p>Выберите «Отправить USDT» · Сеть: <strong>TRC20 (Tron)</strong></p></li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <div style="flex:1">
+          <p style="margin-bottom:6px">Адрес кошелька:</p>
+          <div class="copy-block">
+            <div><div class="copy-label">USDT TRC20</div><div class="copy-value">TFJ1mSqNha2Pu3dmKWWRm6VGiXH18CsUhq</div></div>
+            <button class="copy-btn" onclick="cp('TFJ1mSqNha2Pu3dmKWWRm6VGiXH18CsUhq',this)">Копировать</button>
+          </div>
+        </div>
+      </li>
+      <li class="step"><div class="step-num">4</div><p>Укажите сумму в USDT, согласованную заранее</p></li>
+      <li class="step"><div class="step-num">5</div><p>После отправки пришлите хэш транзакции или скриншот</p></li>
+    </ul>
+    <p class="note">⚠ Важно: выбирайте только сеть TRC20, иначе средства могут быть потеряны</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background: #F5EDD6;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div>
+        <div class="card-title">Банковская карта</div>
+        <span class="tag tag-world">Европа · Весь мир</span>
+      </div>
+    </div>
+    <p style="font-size:13.5px; font-weight:300; line-height:1.6; color:var(--text);">Для оплаты картой Visa / Mastercard напишите мне — пришлю ссылку на оплату:</p>
+    <div class="contact-row">
+      <a class="contact-btn" href="https://t.me/bondarevaenjoylife" target="_blank">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="#229ED9"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 13.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/></svg>
+        Telegram
+      </a>
+      <a class="contact-btn" href="https://wa.me/5491133537028" target="_blank">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="#25D366"><path d="M12.031 0C5.384 0 .001 5.383.001 12.031c0 2.122.558 4.112 1.528 5.836L0 24l6.318-1.498A12.01 12.01 0 0 0 12.031 24C18.678 24 24 18.617 24 11.969 24 5.322 18.678 0 12.031 0zm5.989 16.979c-.253.709-1.466 1.356-2.02 1.399-.519.04-1.006.198-3.394-.707-2.851-1.09-4.672-3.988-4.812-4.172-.14-.184-1.138-1.516-1.138-2.896 0-1.379.722-2.057 1.003-2.348.253-.262.553-.328.737-.328h.526c.17 0 .4-.064.627.477.253.612.862 2.108.937 2.261.075.153.125.333.025.537-.1.204-.15.331-.3.511-.149.18-.313.401-.448.538-.15.15-.306.313-.131.613.175.3.779 1.287 1.673 2.083 1.148 1.025 2.117 1.343 2.417 1.493.3.15.474.125.649-.075.175-.2.749-.875.949-1.175.2-.3.399-.25.674-.15.275.1 1.748.824 2.048.974.3.15.499.225.574.35.075.124.075.712-.178 1.42z"/></svg>
+        WhatsApp
+      </a>
+      <a class="contact-btn" href="mailto:irinkabond@gmail.com">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="#9B85B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+    </div>
+    <p class="note">Отвечаю в течение нескольких часов</p>
+  </div>
+
+  <footer>Бондарева Ирина · консультант Бацзы</footer>
+</div>
+
+<script>
+function cp(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('ok');
+    btn.textContent = 'Скопировано ✓';
+    setTimeout(() => { btn.classList.remove('ok'); btn.textContent = 'Копировать'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
